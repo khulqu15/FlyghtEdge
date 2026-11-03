@@ -195,6 +195,7 @@ the limit:
 | `22_Greenhouse`    | DHT22, fan and pump with an alarm                                                                                | DHT22 + relays                    |
 | `23_TankPump`      | Water level control with dry-run protection                                                                      | ultrasonic + float switch + relay |
 | `24_PowerMonitor`  | Mains V/A/W/kWh with an over-current cut-off                                                                     | PZEM-004T + relay                 |
+| `25_Buzzer`        | Beeps, alarms and RTTTL melodies on an active or passive buzzer                                                  | buzzer                            |
 
 ## Dashboard widgets
 

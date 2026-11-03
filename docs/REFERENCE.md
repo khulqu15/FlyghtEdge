@@ -240,7 +240,14 @@ serial pin on boards that put the onboard LED there — and `dev.status().off()`
 | `brightness(percent)` | Addressable pixel only, default 20 |
 | `activeLow(on)` | Plain LED wired to 3V3 |
 | `addressable(on)` | Override what the board reports |
-| `off()` | Leave the LED alone (`dev.status().off()`) |
+| `off()` | Leave the LED alone for good (`dev.status().off()`) |
+| `enable(on)` / `enabled()` | Switch the indicator from code; saved, so it survives a restart |
+
+HTTP: `GET /fn/api/v1/statusled` (viewer) and `PUT {"enabled": true|false}` (admin); the switch is
+also on **Settings → Device & health**, and the flow block **Status LED** turns it on and off, so a
+device can stay dark at night without a firmware change. A flow switches it only until the next restart
+unless *Keep after a restart* is on, so a rule that toggles it often does not wear the flash. The
+dashboard and the API always save. It is on by default.
 
 A board with an addressable pixel shows the same patterns in colour: white starting, blue on the
 setup access point, amber connecting, green on Wi-Fi, teal on the cloud, red with no network.
@@ -306,6 +313,34 @@ dev.web().get("/fn/api/v1/hello", fn::Role::Viewer, [](fn::Request& q, fn::Respo
 HTTP: `GET/PUT /fn/api/v1/cloud` (admin), see [API.md](API.md). The key is never returned, and the
 server address is read-only there (`site` in a PUT is refused with 403).
 
+## Gps insight
+
+Every track point is graded from the fix type, the satellite count and HDOP together — all three
+have to agree, so one good number cannot carry a bad fix. The map draws **good** green, **fair**
+amber and **poor** red.
+
+A step no vehicle could have made (an implied speed over 300 km/h, or a jump over 500 m while the
+receiver says it is crawling) is recorded as **estimated** and drawn dashed, so a receiver that
+jumps indoors or after a cold start never leaves a straight line through buildings that reads as a
+journey. Ahead of the last fix the page also draws a dashed dead-reckoned trajectory from its course
+and speed.
+
+| Member | Description |
+|---|---|
+| `track(maxPoints, minMeters)` | Trail size (kept between 2 and 2000 points) and the distance between points |
+| `predictAhead(seconds)` | How far ahead the trajectory is drawn, 0 = never, default 10 |
+| `grade()` | `GpsGrade::Good`, `Fair` or `Bad` for the current fix |
+
+HTTP: `GET /fn/api/v1/gps/trail` (viewer) returns one row per point — `[lat, lon, grade, km/h x10,
+course, estimated, age in seconds]` — plus `insight` (distance, moving time, average and top speed,
+how many points were good, fair or poor, and how many jumps were filtered) and `ahead` when the
+device is moving. The `insight` totals are **session totals**: they keep counting after the oldest points
+have been trimmed from the trail, so they can exceed the number of points shown. `GET /fn/api/v1/gps/track`
+keeps its plain `[[lat, lon], ...]` shape for the GPX export and anything else that reads it.
+
+Hovering a segment or a waypoint on the map says what it is: measured or estimated, its grade,
+speed, course and age.
+
 ## Webhook
 
 | Member | Description |
@@ -370,6 +405,32 @@ fn::RgbLed strip(5, 6, 7, "desk", /*commonAnode*/ false);
 | `Light::all()` | list | Every light |
 
 `fn::Fx`: `Solid Blink Breathe Heartbeat Strobe Rainbow Cycle Candle Police Sos Sunrise Alarm`.
+
+## Buzzer
+
+Active (it makes its own tone) or passive (it needs a frequency, so it can play notes). Melodies are
+RTTTL, the Nokia ringtone format, read note by note and stepped from `loop()`, so a song never blocks
+and stops the moment you ask it to.
+
+| Member | Description |
+|---|---|
+| `passive(on)` | A piezo element rather than an active buzzer |
+| `activeLow(on)` | Sounds when the pin is low |
+| `tone(hz)` | Beep tone of a passive buzzer, default 2000 |
+| `volume(percent)` | Passive only, default 50 |
+| `maxPlayMs(ms)` | A tune that never ends stops by itself, default 5 min |
+| `beep(onMs, offMs, times, hz)` | `times` 0 = until `stop()`. A run ends by itself after the last beep; with no gap (`offMs` 0) the beeps run together as one tone of `times` x `onMs` |
+| `play(rtttl)` | `false` when the melody cannot be read, and then nothing sounds |
+| `stop()` / `playing()` | Silence now, and the state |
+
+```cpp
+fn::Buzzer horn(12);
+horn.passive().volume(60);
+horn.play("HappyBday:d=4,o=5,b=125:8c5,8c5,d5,c5,f5,2e5,8c5,8c5,d5,c5,g5,2f5");
+```
+
+Flow blocks: **Beep**, **Play melody** (empty melody plays the value on the wire, so it can come from
+a text widget or MQTT) and **Buzzer stop**. See `examples/25_Buzzer`.
 
 ## Relays, sensors, motors
 

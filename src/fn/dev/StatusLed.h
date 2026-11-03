@@ -24,6 +24,8 @@
 #pragma once
 
 #include "../core/App.h"
+#include "../core/Kv.h"
+#include "../web/Web.h"
 
 namespace fn {
 
@@ -36,6 +38,12 @@ public:
   StatusLed& activeLow(bool on = true) { activeLow_ = on; return *this; }   // plain LED wired to 3V3
   StatusLed& addressable(bool on) { rgb_ = on; forced_ = true; return *this; }  // override the board default
   StatusLed& off(bool on = true) { off_ = on; return *this; }  // leave the LED alone: dev.status().off();
+
+  // Switched from the dashboard, a flow or MQTT; saved, so it survives a restart. On by default.
+  // `persist` writes the choice to flash. A flow that toggles the LED passes false: a night mode that
+  // switches it twice a day would otherwise wear the flash for nothing.
+  void enable(bool on, bool persist = true);
+  bool enabled() const { return enabled_; }
 
   const char* id() const override { return "status"; }
   const char* title() const override { return "Status LED"; }
@@ -51,6 +59,11 @@ public:
 private:
   uint8_t phaseNow() const;             // pure::StatusPhase, kept as a number: Pure.h is internal
   void write(bool on);
+  void routes(Web& web);
+  void flowBlocks();
+
+  Kv kv_{"fn.status"};
+  bool enabled_ = true;
 
   class Wifi* wifi_ = nullptr;
   class Ap* ap_ = nullptr;

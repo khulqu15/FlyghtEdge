@@ -42,6 +42,7 @@
 #include "fn/dev/Sensors.h"  // DHT, DS18B20, ultrasonic, analog (water level, gas, current), digital, MH-Z19 CO2, PZEM, INA219
 #include "fn/dev/Motors.h"   // DC motor (H-bridge), brushless (ESC), stepper (step/dir); pins movable from the card menu
 #include "fn/dev/Relay.h"    // 1-16 relay channels (active-high / low, latching), pins movable from the card menu
+#include "fn/dev/Buzzer.h"   // active or passive buzzer: beeps, alarms and RTTTL melodies
 
 // Visual flows (Pro): connect triggers, logic and device blocks in the browser.
 #include "fn/flow/Flows.h"

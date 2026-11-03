@@ -45,6 +45,23 @@ private:
 };
 
 // Latest GPS fix (from NMEA GGA + RMC).
+// RTTTL, the Nokia ringtone format: "name:d=4,o=5,b=125:8c5,8c5,d5,...". A melody is read note by
+// note (rtttlBegin / rtttlNext in Pure.h), so its length costs no memory beyond the string itself.
+struct RtttlNote { uint16_t hz; uint16_t ms; };            // hz 0 = a pause
+struct RtttlSong { uint8_t dur = 4, oct = 6; uint16_t bpm = 63; size_t pos = 0; };
+
+// How much a fix can be trusted: the fix type, the satellite count and HDOP have to agree
+// (gpsGrade in Pure.h). The map draws Good green, Fair amber and Bad red.
+enum class GpsGrade : uint8_t { Bad = 0, Fair = 1, Good = 2 };
+
+// Running totals over a track, so a page can say what the trail is worth (gpsTrackAdd in Pure.h).
+struct GpsTrack {
+  double distM = 0;
+  uint32_t movingMs = 0;
+  float maxKmh = 0;
+  uint32_t points = 0, good = 0, fair = 0, bad = 0, teleports = 0;   // session totals; 16 bits wrapped after ~18 h
+};
+
 struct GpsFix {
   bool valid = false;          // RMC status A
   uint8_t quality = 0;         // GGA: 0 none, 1 GPS, 2 DGPS, 4 RTK fixed, 5 RTK float

@@ -195,6 +195,7 @@ dan batas upload juga perlu dinaikkan:
 | `22_Greenhouse` | DHT22, kipas, dan pompa dengan alarm | DHT22 + relay |
 | `23_TankPump` | Kontrol level air dengan proteksi pompa kering | ultrasonik + float switch + relay |
 | `24_PowerMonitor` | V/A/W/kWh listrik dengan pemutus arus lebih | PZEM-004T + relay |
+| `25_Buzzer` | Bunyi bip, alarm dan melodi RTTTL di buzzer aktif maupun pasif | buzzer |
 
 ## Widget dashboard
 

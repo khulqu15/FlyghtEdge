@@ -23,6 +23,8 @@ public:
     : rx_(rxPin), tx_(txPin), baud_(baud), port_(port) {}
   Gps& track(uint16_t maxPoints, float minMeters = 3) { maxPts_ = maxPoints; minM_ = minMeters; return *this; }
   Gps& setClock(bool on) { setClock_ = on; return *this; }
+  // How far ahead the map draws the dead-reckoned trajectory (0 = never). Default 10 s.
+  Gps& predictAhead(uint16_t seconds) { aheadS_ = seconds; return *this; }
 
   const char* id() const override { return "gps"; }
   const char* title() const override { return "GPS"; }
@@ -36,7 +38,9 @@ public:
   bool hasFix() const { return fix().valid || fix().quality > 0; }
   double lat() const { return fix().lat; }
   double lon() const { return fix().lon; }
-  void clearTrack() { App::Guard g; track_.clear(); }
+  void clearTrack() { App::Guard g; track_.clear(); stats_ = pure::GpsTrack(); }
+  // How good the current fix is: Good, Fair or Bad from the fix type, the satellites and HDOP.
+  pure::GpsGrade grade() const;
 
 private:
   void routes(Web& web);
@@ -47,8 +51,18 @@ private:
   uint32_t baud_;
   HardwareSerial& port_;
   pure::NmeaParser parser_;
-  struct Pt { float lat, lon; };
+  // 20 bytes a point: 400 of them cost 8 KB, which buys a trail the page can explain.
+  struct Pt {
+    float lat, lon;
+    uint32_t ms;         // millis() when it was recorded
+    uint16_t spd10;      // km/h x 10
+    uint16_t crs;        // degrees
+    uint8_t grade;       // pure::GpsGrade
+    bool est;            // the step to this point was a jump, not travel
+  };
   std::vector<Pt> track_;
+  pure::GpsTrack stats_;
+  uint16_t aheadS_ = 10;
   uint16_t maxPts_ = 400;
   float minM_ = 3;
   bool setClock_ = true, clockSet_ = false;

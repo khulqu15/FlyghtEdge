@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.5.0 — 2026-11-04
+
+- **The onboard indicator is a setting now.** Settings > Device & health shows a switch for the
+  status LED next to the phase it is blinking, saved and on by default, with
+  `GET`/`PUT /fn/api/v1/statusled` and a flow block, so a device can stay dark at night without new
+  firmware. A flow switches it only until the next restart unless *Keep after a restart* is on.
+- **Buzzers.** `fn::Buzzer` drives an active buzzer (a rhythm: beep, gap, how many times) or a
+  passive element (the same, plus tones), and plays melodies written in RTTTL, the Nokia ringtone
+  format — paste a tune, type it into the card, send it over MQTT or start it from a flow. Notes are
+  stepped from `loop()`, so a song never blocks and stops the moment you ask. See
+  `examples/25_Buzzer`.
+- **The GPS map explains itself.** Each point is graded from the fix, the satellites and HDOP
+  together and the path is drawn green, amber or red. A jump no vehicle could have made is marked
+  estimated and drawn dashed instead of a straight line through buildings, a dashed trajectory shows
+  where the device is heading, arrows show the direction, and hovering a segment or waypoint gives
+  its speed, course, grade and age. A new card sums up distance, moving time, average and top speed,
+  how much of the trail is trustworthy, and how many jumps were filtered.
+
 ## 2.4.0 — 2026-10-19
 
 - **A device that cannot join Wi-Fi stays reachable.** With the access point set to *Off*, the only
