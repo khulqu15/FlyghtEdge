@@ -1,6 +1,6 @@
 // FlyghtEdge — 21 Flyght Cloud: claim the device and see it from anywhere.
 //
-// Flyght Cloud (https://flyght.obayan.id) lists this device next to your others on the web and lets you
+// Flyght Cloud (https://flyghtstack.com) lists this device next to your others on the web and lets you
 // watch and control it away from home. It is off in a normal sketch; this one switches it on.
 //
 //   1. Put your key in secrets.h:   #define FN_LICENSE_KEY "fnk_live_..."   (get one on the site)
@@ -9,7 +9,7 @@
 //   4. Settings > Flyght Cloud on the local dashboard shows the status and the same link.
 //
 // The key you use for dev.license() is the key the device registers with. The server address is built
-// in (and can be changed in Settings); everything else, the broker included, comes from the server.
+// in (set below for releases up to 2.5.0); everything else, the broker included, comes from the server.
 // The local dashboard, MQTT and webhooks keep working whether or not the cloud is reachable.
 //
 // Status: compiled for ESP32-S3; not yet run on a board or against the server.
@@ -37,6 +37,7 @@ void setup() {
       .gauge("temp", "Temperature", "°C", 0, 40).icon("thermo");
 
   dev.cloud().enable();            // off by default; also a switch in Settings > Flyght Cloud
+  dev.cloud().site("https://flyghtstack.com");   // needed up to 2.5.0
   dev.license(FN_LICENSE_KEY);
   dev.begin();
 }

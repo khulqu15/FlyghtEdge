@@ -1,7 +1,7 @@
 # Flyght Cloud
 
 **Flyght Cloud** is the official web dashboard for FlyghtEdge devices, at
-**[flyght.obayan.id](https://flyght.obayan.id)**. It lists your devices in one place, shows their state
+**[flyghtstack.com](https://flyghtstack.com)**. It lists your devices in one place, shows their state
 and lets you control them from anywhere, not only when you are on the same Wi-Fi.
 
 It is optional. A device works the same without it, and the local dashboard, MQTT and webhooks are not
@@ -63,7 +63,10 @@ still comes from `dev.license()` in the sketch.
 
 ## Server address and privacy
 
-The firmware carries one address, `https://flyght.obayan.id`. It is not a setting on the device: the
+> **Release 2.5.0 and earlier:** the address built into these releases no longer exists. To use
+> Flyght Cloud, add `dev.cloud().site("https://flyghtstack.com");` before `dev.begin()`.
+
+The firmware carries one address, `https://flyghtstack.com`. It is not a setting on the device: the
 dashboard shows it but does not change it, and the local API refuses a `site` sent to
 `PUT /fn/api/v1/cloud` (403). A build of your own points somewhere else with
 `dev.cloud().site("https://your.server")` or `-DFN_CLOUD_SITE=...`. Everything else, the broker
@@ -90,5 +93,5 @@ works at the same time.
 <!-- flyght-cloud-footer:start -->
 ---
 
-**Flyght Cloud.** See this device next to your others, from anywhere: [flyght.obayan.id](https://flyght.obayan.id). Sign in, claim the device with its link, and the dashboard you built here is also on the web.
+**Flyght Cloud.** See this device next to your others, from anywhere: [flyghtstack.com](https://flyghtstack.com). Sign in, claim the device with its link, and the dashboard you built here is also on the web.
 <!-- flyght-cloud-footer:end -->
