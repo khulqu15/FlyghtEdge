@@ -577,5 +577,5 @@ them elsewhere, `nullptr` keeps them only in the buffer.
 <!-- flyght-cloud-footer:start -->
 ---
 
-**Flyght Cloud.** See this device next to your others, from anywhere: [flyght.obayan.id](https://flyght.obayan.id). Sign in, claim the device with its link, and the dashboard you built here is also on the web.
+**Flyght Cloud.** See this device next to your others, from anywhere: [flyghtstack.com](https://flyghtstack.com). Sign in, claim the device with its link, and the dashboard you built here is also on the web.
 <!-- flyght-cloud-footer:end -->

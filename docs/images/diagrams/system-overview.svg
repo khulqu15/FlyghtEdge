@@ -43,7 +43,7 @@
 <text x="706" y="285" font-family="-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" fill="#64748b" text-anchor="middle">n8n, Node-RED, any receiver</text>
 <rect x="616" y="310" width="180" height="52" rx="10" fill="#eff6ff" stroke="#2563eb"/>
 <text x="706" y="334" font-family="-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" fill="#0f172a" font-weight="600" text-anchor="middle">Flyght Cloud</text>
-<text x="706" y="351" font-family="-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" fill="#64748b" text-anchor="middle">flyght.obayan.id</text>
+<text x="706" y="351" font-family="-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" fill="#64748b" text-anchor="middle">flyghtstack.com</text>
 <path d="M204,204 L262,204" stroke="#2563eb" stroke-width="2" fill="none"/>
 <polygon points="270,204 260,199 260,209" fill="#2563eb"/>
 <text x="237" y="198" font-family="-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" fill="#64748b" text-anchor="middle">HTTP</text>

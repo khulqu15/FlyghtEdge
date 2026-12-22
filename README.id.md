@@ -12,7 +12,7 @@ lampu & efek · alur visual (flows) · MQTT + Home Assistant · HTTP REST API ·
 [English](README.md) · **Bahasa Indonesia**
 
 <!-- flyght-cloud-header:start -->
-> **Dashboard Flyght Cloud:** [flyght.obayan.id](https://flyght.obayan.id) adalah dashboard web resmi untuk perangkat ini: satu tempat untuk semua board Anda, dari mana saja. Opsional dan mati secara bawaan.
+> **Dashboard Flyght Cloud:** [flyghtstack.com](https://flyghtstack.com) adalah dashboard web resmi untuk perangkat ini: satu tempat untuk semua board Anda, dari mana saja. Opsional dan mati secara bawaan.
 <!-- flyght-cloud-header:end -->
 
 </div>
@@ -455,7 +455,10 @@ dev.cloud().enable();          // atau nyalakan di Pengaturan > Flyght Cloud
 | Retrying | Server sibuk atau tidak terjangkau; mencoba lagi dengan jeda yang bertambah |
 | Stopped | Server menolak perangkat ini (key dicabut, perangkat diblokir, milik akun lain, slot penuh); dashboard menyebut alasannya |
 
-**Alamat server.** Firmware membawa satu alamat, `https://flyght.obayan.id`. Alamat ini bukan
+> **Rilis 2.5.0 dan sebelumnya:** alamat bawaan pada rilis ini sudah tidak ada. Untuk memakai
+> Flyght Cloud, tambahkan `dev.cloud().site("https://flyghtstack.com");` sebelum `dev.begin()`.
+
+**Alamat server.** Firmware membawa satu alamat, `https://flyghtstack.com`. Alamat ini bukan
 pengaturan di perangkat: dashboard hanya menampilkannya, dan API lokal menolak `site` yang dikirim ke
 `PUT /fn/api/v1/cloud` (403). Build sendiri diarahkan ke tempat lain dengan
 `dev.cloud().site("https://server.anda")` atau `-DFN_CLOUD_SITE=...`. Semua lainnya (broker, topik)
@@ -519,7 +522,7 @@ Peta © kontributor OpenStreetMap.
 <!-- flyght-cloud-footer:start -->
 ---
 
-**Flyght Cloud.** Lihat perangkat ini bersama perangkat lain dari mana saja: [flyght.obayan.id](https://flyght.obayan.id). Masuk, daftarkan perangkat lewat tautannya, dan dashboard yang Anda buat di sini juga tersedia di web.
+**Flyght Cloud.** Lihat perangkat ini bersama perangkat lain dari mana saja: [flyghtstack.com](https://flyghtstack.com). Masuk, daftarkan perangkat lewat tautannya, dan dashboard yang Anda buat di sini juga tersedia di web.
 <!-- flyght-cloud-footer:end -->
 
 ---
@@ -527,7 +530,7 @@ Peta © kontributor OpenStreetMap.
 <!-- flyght-contact:start -->
 ## Hubungi kami
 
-Pertanyaan, bug, ide, atau proyek Anda sendiri? Hubungi kami di **[ninno.obayan.id](https://ninno.obayan.id)**:
+Pertanyaan, bug, ide, atau proyek Anda sendiri? Hubungi kami di **[ninno.flyghtstack.com](https://ninno.flyghtstack.com)**:
 
 - **Berkontribusi**: kode, contoh, dokumentasi, terjemahan, dan laporan perangkat keras sangat diterima.
 - **Penggunaan komersial**: lisensi, dukungan, dan pekerjaan khusus untuk produk dan armada.

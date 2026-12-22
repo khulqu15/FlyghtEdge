@@ -12,7 +12,7 @@ lights & effects · visual flows · MQTT + Home Assistant · HTTP REST API · we
 **English** · [Bahasa Indonesia](README.id.md)
 
 <!-- flyght-cloud-header:start -->
-> **Flyght Cloud dashboard:** [flyght.obayan.id](https://flyght.obayan.id) is the official web dashboard for these devices: one place for all your boards, from anywhere. It is optional and off by default.
+> **Flyght Cloud dashboard:** [flyghtstack.com](https://flyghtstack.com) is the official web dashboard for these devices: one place for all your boards, from anywhere. It is optional and off by default.
 <!-- flyght-cloud-header:end -->
 
 </div>
@@ -458,7 +458,10 @@ dev.cloud().enable();          // or switch it on in Settings > Flyght Cloud
 | Retrying                                  | Server busy or unreachable; tries again with a growing pause                                                                   |
 | Stopped                                   | The server refused this device (key revoked, device blocked, owned by another account, no free slot); the dashboard says which |
 
-**Server address.** The firmware carries one address, `https://flyght.obayan.id`. It is not a
+> **Release 2.5.0 and earlier:** the address built into these releases no longer exists. To use
+> Flyght Cloud, add `dev.cloud().site("https://flyghtstack.com");` before `dev.begin()`.
+
+**Server address.** The firmware carries one address, `https://flyghtstack.com`. It is not a
 setting on the device: the dashboard shows it, and the local API refuses a `site` sent to
 `PUT /fn/api/v1/cloud` (403). A build of your own points somewhere else with
 `dev.cloud().site("https://your.server")` or `-DFN_CLOUD_SITE=...`. Everything else (broker, topics)
@@ -520,7 +523,7 @@ Bundled third-party assets: Montserrat (SIL OFL 1.1), Leaflet 1.9.4 (BSD-2-Claus
 <!-- flyght-cloud-footer:start -->
 ---
 
-**Flyght Cloud.** See this device next to your others, from anywhere: [flyght.obayan.id](https://flyght.obayan.id). Sign in, claim the device with its link, and the dashboard you built here is also on the web.
+**Flyght Cloud.** See this device next to your others, from anywhere: [flyghtstack.com](https://flyghtstack.com). Sign in, claim the device with its link, and the dashboard you built here is also on the web.
 <!-- flyght-cloud-footer:end -->
 
 ---
@@ -528,7 +531,7 @@ Bundled third-party assets: Montserrat (SIL OFL 1.1), Leaflet 1.9.4 (BSD-2-Claus
 <!-- flyght-contact:start -->
 ## Get in touch
 
-Questions, a bug, an idea, or a project of your own? Reach out at **[ninno.obayan.id](https://ninno.obayan.id)**:
+Questions, a bug, an idea, or a project of your own? Reach out at **[ninno.flyghtstack.com](https://ninno.flyghtstack.com)**:
 
 - **Contribute**: code, examples, documentation, translations and hardware reports are welcome.
 - **Commercial use**: licensing, support and custom work for products and fleets.
